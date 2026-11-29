@@ -522,7 +522,7 @@ visuals such as column and bar charts, and cross-filters line charts, scatter ch
 Two behaviors that are easy to conflate:
 
 - `drillFilterOtherVisuals: true` -- drilling a hierarchy level re-filters the rest of the page, behaving like a data-point click; `false` isolates the drill to that visual. Desktop writes this flag explicitly per visual, so read the value on the visual you are editing rather than assuming a global default
-- `visualInteractions` (page.json) -- controls on-click cross-filter mode (DataFilter/HighlightFilter/NoFilter). Both settings must align; a `true` drill flag still respects any `NoFilter` interaction pairs for that visual
+- `visualInteractions` (page.json) -- controls on-click cross-filter mode (Default/DataFilter/HighlightFilter/NoFilter). Both settings must align; a `true` drill flag still respects any `NoFilter` interaction pairs for that visual
 
 Do not confuse `drillFilterOtherVisuals` (same-page hierarchy walk) with drillthrough (navigates to a separate page via `visualLink.type: "Drillthrough"`).
 

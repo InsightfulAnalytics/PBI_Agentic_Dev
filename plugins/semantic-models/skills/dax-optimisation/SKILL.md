@@ -46,6 +46,10 @@ sub-expressions and handles small dimension filters cheaply. So:
 
 Every capture route above times the DAX query. None of them evaluate a dynamic format string, which a rendered visual pays once per cell, so a visual can cost materially more than the query the harness measures. See [`references/dax-performance-optimization.md`](./references/dax-performance-optimization.md), Trace Capture Methods.
 
+## User-defined functions
+
+- **[`dax-standard` `references/udf-authoring.md`](../dax-standard/references/udf-authoring.md)**: UDF signatures, the parameter type system, VAL versus EXPR evaluation, type checks, patterns and testing
+
 ## Related Skills
 
 - [`dax-standard`](../dax-standard/) — Authoring measures in the house style; the default for any *new* measure (this skill is for tuning existing ones)

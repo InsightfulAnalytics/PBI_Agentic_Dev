@@ -210,6 +210,16 @@ This repository is a fork of [`data-goblin/power-bi-agentic-development`](https:
   card visual's Trend axis (November 2026 preview) as Desktop saves it, with a routing row in
   `pbir-format/SKILL.md`, plus the callout's vertical alignment and padding properties. `dax-standard/references/number-formatting.md`: the `Fmt.Scaled` example
   no longer names a parameter `value` (reserved) and puts its scaling commas left of the decimal point.
+- Harvested upstream to `5f09fd9` (2026-11-29) as a real merge of `upstream/main`, so later
+  harvests merge from here. It takes the `dashboards` plugin (added upstream in 26.40.5 and left out
+  of the 26.40.5 to 26.45 harvests without a recorded reason) whole, with a marketplace entry and a
+  README section, and upstream's `visualInteractions` fix (#51): the `pbir-format` routing row and
+  the drill note now list `Default` too, while `page.md` and the first `visual-json.md` paragraph
+  keep the fork's verified text. `dax-optimisation` gains upstream's *User-defined functions*
+  section, pointing at `dax-standard`'s `references/udf-authoring.md` because the fork has no `dax`
+  skill. `usage-context.sh` and `find-script-visuals.py` take upstream's executable bit.
+  `databricks-cli`, `goblin-mode`, version bumps and release notes stay out, and the te-cli sync
+  script keeps the fork's description override (the merge had appended upstream's after it).
 
 ### Fork-owned files, for upstream harvest resolution
 
@@ -299,7 +309,8 @@ Modified upstream-authored files, which **will** conflict on a harvest:
   upstream says `Filter` and `Highlight`, which break Desktop) in `pbir-format/SKILL.md`, its
   `references/{page,visual-json}.md`, `references/how-to/{convert-legacy-to-pbir,fix-broken-field-references}.md`
   and `scripts/convert_legacy_to_pbir.py`, which now converts legacy types 1 and 2 as well as 3.
-  Keep the fork's lines until upstream uses the schema's names. Upstream's CLI-only rewrite
+  Upstream uses the schema's names since #51 (`5f09fd9`); keep the fork's longer `page.md` and
+  `visual-json.md` text, which names the Desktop failure. Upstream's CLI-only rewrite
   (`42fd294`) deletes the script and the how-to text; taking it drops those hunks.
 - The M naming and formatting rules: `power-query/SKILL.md` (the description's last trigger, the
   **Naming** and **Formatting** sections, the `format_m.js` reference line and every example) and
