@@ -1,13 +1,10 @@
 ---
 name: querying-fabric
 description: >
-  Query Microsoft Fabric and Power BI semantic models with DAX (and Fabric SQL endpoints with T-SQL) to feed a
-  Claude Dashboard or any dashboard built from a Fabric connector or MCP server. Use this skill whenever you
-  build, extend or debug a dashboard, KPI card, chart or table on top of a semantic model, call a tool like
-  run_dax_query, get_model_schema or list_models, or the user asks for numbers "from Fabric", "from the model"
-  or "from Power BI", even if they never say DAX. Covers reusing the model's measures instead of writing new
-  ones, KPI design with a target and a trend, crossfiltering between visuals, DAX query syntax and time
-  intelligence, and an execute-inspect-fix test loop.
+  Query Fabric and Power BI semantic models with DAX (and Fabric SQL endpoints with T-SQL) for a Claude
+  Dashboard or any dashboard built on a Fabric connector or MCP server. Use when building or debugging a
+  dashboard, KPI or chart on a semantic model, calling run_dax_query or get_model_schema, or when numbers
+  are wanted "from Fabric" or "from the model", even if DAX is never named.
 ---
 
 # Querying Fabric for Claude Dashboards
@@ -138,7 +135,7 @@ Read [references/crossfiltering.md](./references/crossfiltering.md) for the test
 Query rules that prevent most errors:
 
 ```yaml
-references:  columns fully qualified with quoted table names, 'Table'[Column]; measures unqualified, [Measure]
+references:  columns always with their table, Table[Column], quoting the table only where DAX requires it ('Sales Order', 'Date'); measures unqualified, [Measure]
 evaluate:    EVALUATE takes a table expression; wrap scalars in ROW(...)
 define:      one DEFINE block; VAR and MEASURE separated by new lines, no commas
 grouping:    SUMMARIZECOLUMNS(group-by columns, then filter tables, then "Name", [Measure] pairs)

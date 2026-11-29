@@ -1,12 +1,10 @@
 ---
 name: creating-good-dashboards
 description: >
-  Design and revise Claude Dashboards that people trust and can read at a glance, and handle the comments people
-  leave on them. Use this skill whenever you create, restyle or change a dashboard, answer or act on a dashboard
-  comment (including @Claude mentions in a comment thread), or the user asks for a dashboard to look better,
-  cleaner or more professional. Covers comment etiquette (never resolve comments yourself, reply in short
-  bullets), visual style following Stephen Few and Edward Tufte, Shneiderman's overview-zoom-details layout,
-  actionable "do next" guidance, and avoiding generic AI-generated design.
+  Design and revise Claude Dashboards that read at a glance, and handle the comments people leave on them.
+  Use when creating, restyling or changing a dashboard, answering a dashboard comment or @Claude mention,
+  or when asked to make a dashboard look better. Covers comment etiquette, Few and Tufte style,
+  overview-first layout and "do next" guidance.
 ---
 
 # Creating good dashboards
