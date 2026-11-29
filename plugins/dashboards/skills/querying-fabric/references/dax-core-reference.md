@@ -20,9 +20,11 @@ semantics and the syntax mistakes that cause most errors. Examples use the sampl
 - Measures come first. Answer with the model's measures before writing any aggregation of your own; a query
   decides grain and filters, the model decides what a number means
 - `EVALUATE` is a statement, not a function, and takes a table expression. Wrap scalar results in `ROW`
-- Columns are always `'Table'[Column]` with the table name in single quotes; measures are always `[Measure]`
-  without a table. Many common table names (`Date`, `Product`, `Order`, `Calendar`, `Currency`, `Time`) are
-  reserved words, and quoting every table name avoids the question
+- Columns are always `Table[Column]` with their table; quote the table name only where DAX requires it (a
+  space, a special character, a leading digit or a reserved word): `Sales[Amount]`, `'Sales Order'[Amount]`.
+  Common table names such as `Date`, `Order`, `Calendar`, `Currency` and `Time` are reserved words, so
+  `'Date'[Year]`. Measures are always `[Measure]` without a table. Examples below that quote every table
+  name do not override this
 - `CALCULATE` takes a scalar expression and returns a scalar; `CALCULATETABLE` takes a table expression and
   returns a table. Both apply the same filter rules
 - `SUMMARIZECOLUMNS` arguments come in a fixed order: group-by columns, then filter tables, then name and

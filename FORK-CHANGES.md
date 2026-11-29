@@ -220,6 +220,10 @@ This repository is a fork of [`data-goblin/power-bi-agentic-development`](https:
   skill. `usage-context.sh` and `find-script-visuals.py` take upstream's executable bit.
   `databricks-cli`, `goblin-mode`, version bumps and release notes stay out, and the te-cli sync
   script keeps the fork's description override (the merge had appended upstream's after it).
+- `dashboards` follows the house rules: `querying-fabric`'s query rules and `dax-core-reference.md`
+  write columns as `Table[Column]`, quoting the table only where DAX requires it, as `dax-standard`
+  does (the examples keep upstream's quoting); both skill descriptions are cut under the 400-character
+  budget; the plugin version matches the fork's 26.40.3.
 
 ### Fork-owned files, for upstream harvest resolution
 
