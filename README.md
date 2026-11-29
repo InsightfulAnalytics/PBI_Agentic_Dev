@@ -55,6 +55,7 @@ claude plugin install paginated-reports@power-bi-agentic-dev
 claude plugin install etl@power-bi-agentic-dev
 claude plugin install fabric-data-app@power-bi-agentic-dev
 claude plugin install fabric-apps@power-bi-agentic-dev
+claude plugin install dashboards@power-bi-agentic-dev
 ```
 
 Verify what's installed with `claude plugin list`, and inspect a plugin's contents and token cost with `claude plugin details <plugin>`.
@@ -377,6 +378,16 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 | Skill | [`vega-lite-app-gotchas`](plugins/fabric-apps/skills/vega-lite-app-gotchas/) | Fixes for Vega-Lite charts in a React app: month sorting, multi-series tooltips, theming, clipped axes |
 
 Pairs with `fabric-data-app`, whose `/fabric-app-pane` shows every app under your working directory in a sidebar.
+
+</details>
+
+<details>
+<summary>📊 <strong>dashboards</strong> &ensp; Query Fabric and Power BI semantic models for Claude Dashboards</summary>
+
+| Type | Name | Description |
+|------|------|-------------|
+| Skill | [`querying-fabric`](plugins/dashboards/skills/querying-fabric/) | DAX (and T-SQL) queries through a Fabric connector or MCP server for Claude Dashboards: reuse the model's measures, give every KPI a target and a trend, crossfilter every visual through query parameters, with a DAX lint script and a test loop |
+| Skill | [`creating-good-dashboards`](plugins/dashboards/skills/creating-good-dashboards/) | Dashboard comment etiquette and an overview-first visual style: one screen, KPIs with target and trend, one accent colour, direct labels, crossfiltering |
 
 </details>
 

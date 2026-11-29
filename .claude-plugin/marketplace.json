@@ -67,6 +67,11 @@
       "name": "etl",
       "description": "Execute code and queries on Fabric compute: Spark via Livy and DuckDB.",
       "source": "./plugins/etl"
+    },
+    {
+      "name": "dashboards",
+      "description": "Query Fabric semantic models for Claude Dashboards: reuse measures, KPI targets and trends, crossfiltering.",
+      "source": "./plugins/dashboards"
     }
   ]
 }
