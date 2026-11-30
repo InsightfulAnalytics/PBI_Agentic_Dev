@@ -64,6 +64,12 @@ Turn one of them off. To use the header as the label instead of a separate textb
   `*OuterMargin`s under `customizePadding: true`, put the section label in its own textbox rather
   than the container title, and set height = `rows * tileHeight + (rows - 1) * gap`.
 - A theme's wildcard `padding` reaches slicers too. See [Theme wildcards](#theme-wildcards-reach-further-than-expected).
+- **A copied slicer keeps its `visual.syncGroup`.** Three button slicers copied from a business
+  line slicer, each bound to its own disconnected table, kept its `syncGroup` (`groupName`,
+  `filterChanges: true`), so Desktop synced one selection across all four: picking 10 in one wrote
+  `In 10L` into the other three's `general.filter`, the business line slicer's included. Drop
+  `syncGroup` from every copy that should not share the selection. Verified 2026-12-01, Desktop
+  under Wine.
 
 ## Buttons, navigators and bookmarks
 
