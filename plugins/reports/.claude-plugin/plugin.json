@@ -23,6 +23,16 @@
         "plain"
       ]
     },
+    "autoOpen": {
+      "type": "string",
+      "title": "Open the pane by itself",
+      "description": "on: the Report pane opens when Claude runs pbir on a report or a session resumes on one. off: it opens only when you run /report-pane.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
     "follow": {
       "type": "string",
       "title": "Follow Claude",
