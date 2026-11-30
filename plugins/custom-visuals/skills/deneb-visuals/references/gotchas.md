@@ -27,7 +27,8 @@ More silent failures are in [`silent-traps.md`](silent-traps.md).
   ]
   ```
 
-  The layer split is required, not a workaround to tidy away into `"mark": {"type": "text", "fontWeight": {"expr": "datum.isTotal ? 'bold' : 'normal'"}}`: a Vega-Lite mark-property expression has no per-row `datum` in scope, so that form cannot see the field it tests.
+  Use the layer split for weight. A mark-property expression does see the row for position and alignment: `"align": {"expr": "datum.lAlign"}`, `"baseline"`, `"dx"` and `"dy"` set from per-row fields placed each month label of a line chart on its own side (Verified 2026-12-01, Desktop 2.160 with Deneb 2.0.1.0, and offline). Whether `fontWeight` takes the same form is untested.
+  Retest: a text layer with `"fontWeight": {"expr": "datum.isTotal ? 'bold' : 'normal'"}` over rows where `isTotal` differs.
 - **Don't put a literal `width`/`height` in a Deneb spec; a user signal of that name is a different thing.** With `autosize: fit` in the config, Deneb sizes the view from the container; a literal `"width": 400` fights it and produces a scrollbar inside the visual. Keep the spec size-free and inject dimensions only when rendering offline. A signal (Vega) or param (Vega-Lite) *named* `width` or `height` is now honoured instead of overwritten: 2.0 injects its container sizing only when the spec's `width` is null and no user signal called `width` exists, and the same test for `height`. That is bug fix #417, where a custom `width`/`height` signal used to break compilation (Verified 2026-09-08 from `packages/vega-runtime/src/lib/spec-processing/patch-vega.ts` lines 36-78 on Deneb main at cd23465, three commits past tag `2.0.0.0`, where that file did not change; not reproduced in Desktop). On 1.9 keep such a signal out of the spec.
   Retest: add `{"name": "width", "update": "pbiContainerWidth - 40"}` to a Vega spec's `signals` (legacy name, so both builds understand it), open the visual under Deneb 2.0.0.0 and then 1.9.1.0, and compare the Logs pane.
 - **Vega hierarchy layouts sort tree nodes, not your rows: write `"sort": {"field": "data.Sort"}`.** The comparator on `tree`, `partition`, `treemap` and `pack` receives the stratified node objects, so a plain `{"field": "Sort"}` reads an undefined property and siblings keep their input order. That order is Power BI's, which is usually alphabetical by the first field in the well, while offline sample rows are typically already in `Sort` order, so the render looks right and Desktop shuffles the siblings. Test a hierarchy offline with the sample rows sorted by some other field (Verified 2026-10-09, offline and in Desktop with Deneb 2.0.0.0).
@@ -43,6 +44,17 @@ More silent failures are in [`silent-traps.md`](silent-traps.md).
   Retest: a horizontal bar chart with long row labels and a six-entry colour legend in a 336 px wide Deneb visual, legend `orient: top`, then the `none` form.
 - **An axis `labelExpr` that returns an array draws one line per element.** `split(<text>, '|')` gives two- and three-line row labels; set `labelLimit: 0` and `labelLineHeight`. Wrap the text first with `replace(t, regexp('(.{1,N})( +|$)', 'g'), '$1|')` and trim the trailing `|`. On a `top` axis the extra lines run down into the plot, and `labelBaseline: "line-bottom"` did not lift them; add one line height to `labelPadding` instead (Verified 2026-11-02, Desktop 26.10).
   Retest: a heatmap with a top axis whose `labelExpr` is `split(datum.label, ' ')` and default `labelPadding`; check the second line against the first row of cells.
+
+- **Give the config's `font` a fallback list that ends in a generic family.** A Deneb visual draws
+  in its own sandboxed frame, which does not get Power BI's `wf_segoe-ui` web fonts, so
+  `"font": "Segoe UI"` alone draws every label in the browser's default serif wherever Segoe UI is
+  not installed (Chrome on Linux, a Mac), while the native visuals beside it stay in Segoe UI.
+  Desktop under Wine hides it by substituting Tahoma. Use
+  `"'Segoe UI', wf_segoe-ui_normal, Selawik, 'Helvetica Neue', Helvetica, Arial, sans-serif"`
+  (Verified 2026-12-01 in the Power BI Service in Chrome on Linux, Deneb 2.0.1.0: serif before,
+  sans-serif after).
+  Retest: open a report whose Deneb config has `"font": "Segoe UI"` in the Service from a browser
+  on a machine without Segoe UI.
 
 ## Titles
 
