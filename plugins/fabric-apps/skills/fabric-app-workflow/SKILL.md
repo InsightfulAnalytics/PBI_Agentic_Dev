@@ -1,7 +1,7 @@
 ---
 name: fabric-app-workflow
 version: 26.40.3
-description: The authoring conventions for a Fabric / Rayfin data app over a published semantic model (how query+spec+factory files are organised, the mockup→wire-spec→production pipeline, the Claude Design ZIP handoff, reusable Sparkline props, and matrix/table UI gotchas). Invoke when adding a new chart/visual to a Fabric App, asking "where do DAX queries live", "how do I wire a Vega spec", "where do I put a new query", working with `mockups/`, `.vl.json5` / `.jsonc` specs, `npm run mockups:watch` / `wire-spec` / `import-design`, the `src/queries/<domain>/` triplet pattern, building a reusable Sparkline component, fighting matrix/table column widths or fabric-datagrid headers cut short, Show as table printing raw numbers, a page that breaks at phone or laptop widths, writing card titles that state a finding computed from the rows, or `replace_all` indentation edits.
+description: The authoring conventions for a Fabric / Rayfin data app over a published semantic model (how query+spec+factory files are organised, the mockup→wire-spec→production pipeline, the Claude Design ZIP handoff, reusable Sparkline props, and matrix/table UI gotchas). Invoke when adding a new chart/visual to a Fabric App, asking "where do DAX queries live", "how do I wire a Vega spec", "where do I put a new query", working with `mockups/`, `.vl.json5` / `.jsonc` specs, `bun run mockups:watch` / `wire-spec` / `import-design`, the `src/queries/<domain>/` triplet pattern, building a reusable Sparkline component, fighting matrix/table column widths or fabric-datagrid headers cut short, Show as table printing raw numbers, a page that breaks at phone or laptop widths, writing card titles that state a finding computed from the rows, or `replace_all` indentation edits.
 ---
 
 # Fabric App authoring workflow
@@ -22,20 +22,20 @@ and inject a `FILTER` clause. **Components consume the factory function, not the
 Confirm `columnMetadata` keys from real CLI output:
 
 ```powershell
-npx fabric-app-data query semanticModel <alias> -q "EVALUATE ..."
+bunx fabric-app-data query semanticModel <alias> -q "EVALUATE ..."
 ```
 
 On the late-October 1.36 connector template there is no `fabric-app-data`: run
-`npx fabric-app-semantic-model-tools run-dax-query --dax <file> --alias <connection>` instead
+`bunx fabric-app-semantic-model-tools run-dax-query --dax <file> --alias <connection>` instead
 (see `rayfin-fabric-cli`).
 
 ## Mockup → wire-spec → production pipeline
 
 1. Hand-author a `.vl.json5` (or `.jsonc`) in `mockups/` using **inline preview data**.
-2. `npm run mockups:watch` compiles each to `mockups/.preview/<name>_nc.vl.json` (clean JSON
+2. `bun run mockups:watch` compiles each to `mockups/.preview/<name>_nc.vl.json` (clean JSON
    for Vega Viewer / vega-embed) so you can eyeball it before wiring.
 3. Once the spec looks right:
-   `npm run wire-spec -- mockups/<name>.vl.json5 --domain <d> --name <n>` scaffolds the
+   `bun run wire-spec -- mockups/<name>.vl.json5 --domain <d> --name <n>` scaffolds the
    `.dax` / `.ts` / `.json` triplet.
 4. Fill in the DAX and the `columnMetadata` keys from a CLI query output.
 
@@ -45,7 +45,7 @@ Start specs from the 60 `deneb-templates/` references where possible: copy, rena
 ## Claude Design handoff (HTML/CSS prototype → mockups)
 
 1. Save the Claude Design export ZIP anywhere on disk.
-2. `npm run import-design -- --zip "path/to/export.zip"` extracts to
+2. `bun run import-design -- --zip "path/to/export.zip"` extracts to
    `design-imports/<name>/` and generates a `manifest.json`.
 3. Process the manifest: each `<script id="data-manifest">` visual becomes a mockup spec + a
    DAX query.
@@ -81,11 +81,11 @@ fork the component:
 - A card title or lede that states a finding computed from the rows:
   [references/finding-titles.md](references/finding-titles.md). Read it before writing one
   and before reviewing a page.
-- `npm run validate:visual -- <factory.ts> '<props json>'` renders the module's first function
+- `bun run validate:visual -- <factory.ts> '<props json>'` renders the module's first function
   export, and module namespace keys sort alphabetically, so a helper exported beside a
   factory gets rendered instead. Export one function per factory module. The JSON report
   follows npm's header lines: parse from the first line that starts with `{`.
-- `npm run lint` crashes with `ENOENT ... scandir` while DAX queries run, because
+- `bun run lint` crashes with `ENOENT ... scandir` while DAX queries run, because
   `fabric-app-semantic-model-tools` creates and removes `.fabric-app-semantic-model-tools-*`
   folders in the app root as ESLint walks it; the template's visual-input tests time out at
   5 s under the same load. Run both when no query is running.
