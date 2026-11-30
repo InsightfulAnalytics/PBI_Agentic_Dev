@@ -59,6 +59,7 @@ let blink: Timer | null = null
 let runs = 0
 let closed = false
 let noDock = false
+let autoOpen = true
 let inflight: Promise<void> | null = null
 let queued: Promise<void> | null = null
 let platform: Promise<'linux' | 'darwin' | 'win32'> | null = null
@@ -84,7 +85,7 @@ function osName($: EngineInterface): Promise<'linux' | 'darwin' | 'win32'> {
 }
 
 async function openPane($: EngineInterface, args: { id: string; title: string; focus?: true }): Promise<void> {
-  if (noDock && !args.focus) return
+  if ((noDock || !autoOpen) && !args.focus) return
   await $.ui.open(args)
 }
 
@@ -709,6 +710,7 @@ function wholeArg(args: string | undefined): string {
 export const register: Register = (on, options) => {
   glyphSetting = typeof options?.glyphs === 'string' ? options.glyphs : 'auto'
   follow = options?.follow !== 'off'
+  autoOpen = options?.autoOpen !== 'off'
   fontHint = options?.fontHint !== 'off'
   reportLinks = options?.reportLinks === 'portal' ? 'portal' : 'embed'
 
