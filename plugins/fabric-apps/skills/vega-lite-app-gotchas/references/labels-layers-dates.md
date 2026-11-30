@@ -4,7 +4,7 @@ Five traps found building a nine-page Fabric App on `@microsoft/fabric-visuals` 
 reproduced in a headless `renderVisualToSvg` render and in the browser at widths from 390 to
 2860 px (1 Nov 2026).
 
-Retest: `npm ls @microsoft/fabric-visuals`, then render the spec with `npm run validate:visual`
+Retest: `bun pm ls @microsoft/fabric-visuals`, then render the spec with `bun run validate:visual`
 and read the label positions in the SVG.
 
 ## 1. Value labels past the last mark are cut or run into the axis
