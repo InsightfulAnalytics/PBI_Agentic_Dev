@@ -115,6 +115,17 @@ Retest: edit a `visual.json` of an open PBIP and watch for the banner for 20 sec
 
 ## Traps
 
+- Refresh can fail with "A cyclic reference was encountered during evaluation" on a query that
+  has no cycle (seen on a self-contained `Dim_Date` M query). It is a false error: close it and
+  click Refresh again; the second run succeeds.
+- Saving a PBIP as a .pbix by hand: File > Save as ("Save a copy") > Browse this device, then set
+  the type list to "Power BI file (*.pbix)" (it defaults to the project type). Choosing it rewrites
+  the name box to `<name>.pbix`. Desktop then has the .pbix open, not the PBIP.
+- Wine's Open and Save dialogs often show a stale or half-drawn frame. Resizing the dialog by one
+  pixel makes it repaint.
+- A PBIP opened through a lower-case path (Wine finds files case-insensitively) takes the
+  lower-case name, and Save as then proposes the lower-case file name.
+
 - A project last saved by Desktop on Windows opened with "Some of the tables have incomplete or no
   data" and blank visuals until the first refresh.
 - A save from a profile that has never been signed in drops `$schema` from four project files, and
