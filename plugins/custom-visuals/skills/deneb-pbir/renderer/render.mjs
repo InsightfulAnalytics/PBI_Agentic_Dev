@@ -354,9 +354,29 @@ if (isVL) {
 } else {
   vgSpec = spec;
 }
-const view = new vega.View(vega.parse(vgSpec), { renderer: 'none' });
+// Specs are untrusted input. Vega's default Node loader reads local files and
+// fetches URLs, so a spec's data.url could read ~/.ssh or a token cache and a
+// computed URL could send it out. A Deneb visual gets its data from Power BI (and
+// --data here), so refuse every load; images may still use inline data: URIs.
+const loader = vega.loader();
+const refused = new Set();
+const refuse = async (uri) => {
+  refused.add(String(uri).slice(0, 120));
+  throw new Error(`external resource refused (inline data only): ${String(uri).slice(0, 80)}`);
+};
+loader.load = refuse;
+loader.file = refuse;
+loader.http = refuse;
+loader.sanitize = async (uri) => {
+  if (typeof uri === 'string' && uri.startsWith('data:')) return { href: uri };
+  return refuse(uri);
+};
+const view = new vega.View(vega.parse(vgSpec), { renderer: 'none', loader });
 const svg = await view.toSVG(scale);
 await view.finalize();
+for (const uri of refused) {
+  notes.push(`refused to load ${uri}: the renderer reads no files or URLs; pass sample rows with --data`);
+}
 
 if (outPath.endsWith('.svg')) {
   writeFileSync(outPath, svg);
