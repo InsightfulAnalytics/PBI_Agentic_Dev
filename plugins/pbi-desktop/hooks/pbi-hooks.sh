@@ -596,6 +596,13 @@ cmd_check_compat() {
     max_cl=$(jq -r '.maxCompatibilityLevel // 0' "$METADATA_PATH" 2>/dev/null)
     port=$(jq -r '.port // empty' "$METADATA_PATH" 2>/dev/null)
 
+    # The metadata file sits in the project, so treat it as untrusted: bash
+    # evaluates array subscripts like a[$(cmd)] inside [[ -gt ]], and the port
+    # goes into a PowerShell string below. Only plain integers get through.
+    [[ "$current_cl" =~ ^[0-9]+$ ]] || exit 0
+    [[ "$max_cl" =~ ^[0-9]+$ ]] || max_cl=0
+    [[ -z "$port" || "$port" =~ ^[0-9]+$ ]] || port=""
+
     [[ "$current_cl" -gt 0 ]] 2>/dev/null || exit 0
 
     # Ignore sentinel values

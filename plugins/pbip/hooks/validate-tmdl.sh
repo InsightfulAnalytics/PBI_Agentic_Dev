@@ -10,7 +10,9 @@
 #
 # Requires: tmdl-validate binary. Lookup order:
 #   1. $HOOK_DIR/bin/tmdl-validate-<platform>[.exe]  (bundled with the plugin)
-#   2. $CLAUDE_PROJECT_DIR/tools/tmdl-validate/target/release/tmdl-validate[.exe]  (dev build)
+#   2. $CLAUDE_PROJECT_DIR/tools/tmdl-validate/target/release/tmdl-validate[.exe]  (dev build,
+#      only with TMDL_VALIDATE_DEV_BUILD=1: otherwise any repo you open could ship
+#      an executable at that path and have this hook run it)
 #   3. tmdl-validate on PATH
 # Silently skips if none are found.
 #
@@ -81,8 +83,9 @@ if [[ -n "$PLATFORM" ]]; then
     CANDIDATE="$HOOK_DIR/bin/tmdl-validate-${PLATFORM}${BIN_EXT}"
     [[ -x "$CANDIDATE" ]] && VALIDATOR="$CANDIDATE"
 fi
-# 2. Local dev build under $CLAUDE_PROJECT_DIR/tools/
-if [[ -z "$VALIDATOR" && -n "${CLAUDE_PROJECT_DIR:-}" ]]; then
+# 2. Local dev build under $CLAUDE_PROJECT_DIR/tools/, opt-in only: the project
+#    directory is untrusted, so never run a binary from it by default.
+if [[ -z "$VALIDATOR" && -n "${CLAUDE_PROJECT_DIR:-}" && "${TMDL_VALIDATE_DEV_BUILD:-}" == "1" ]]; then
     for EXT in "" ".exe"; do
         CANDIDATE="${CLAUDE_PROJECT_DIR//\\//}/tools/tmdl-validate/target/release/tmdl-validate${EXT}"
         if [[ -x "$CANDIDATE" ]]; then
@@ -174,10 +177,11 @@ elif [[ "$TOOL_NAME" == "Bash" || "$TOOL_NAME" == "bash" || "$TOOL_NAME" == "pow
     # Validate each file; collect errors
     ERRORS=()
     for CANDIDATE in "${DEDUPED[@]}"; do
-        if ! validate_tmdl_file "$CANDIDATE" 2>/tmp/tmdl_hook_err_$$; then
-            ERRORS+=("$(cat /tmp/tmdl_hook_err_$$ 2>/dev/null)")
+        ERR_FILE=$(mktemp "${TMPDIR:-/tmp}/tmdl_hook_err.XXXXXX") || exit 0
+        if ! validate_tmdl_file "$CANDIDATE" 2>"$ERR_FILE"; then
+            ERRORS+=("$(cat "$ERR_FILE" 2>/dev/null)")
         fi
-        rm -f /tmp/tmdl_hook_err_$$
+        rm -f "$ERR_FILE"
     done
 
     if [[ ${#ERRORS[@]} -gt 0 ]]; then

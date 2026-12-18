@@ -420,10 +420,11 @@ elif [[ "$TOOL_NAME" == "Bash" || "$TOOL_NAME" == "bash" || "$TOOL_NAME" == "pow
     # Validate each file; collect errors
     ERRORS=()
     for CANDIDATE in "${DEDUPED[@]}"; do
-        if ! validate_file "$CANDIDATE" 2>/tmp/pbir_hook_err_$$; then
-            ERRORS+=("$(cat /tmp/pbir_hook_err_$$ 2>/dev/null)")
+        ERR_FILE=$(mktemp "${TMPDIR:-/tmp}/pbir_hook_err.XXXXXX") || exit 0
+        if ! validate_file "$CANDIDATE" 2>"$ERR_FILE"; then
+            ERRORS+=("$(cat "$ERR_FILE" 2>/dev/null)")
         fi
-        rm -f /tmp/pbir_hook_err_$$
+        rm -f "$ERR_FILE"
     done
 
     if [[ ${#ERRORS[@]} -gt 0 ]]; then

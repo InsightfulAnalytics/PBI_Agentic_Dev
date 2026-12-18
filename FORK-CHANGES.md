@@ -336,6 +336,12 @@ Modified upstream-authored files, which **will** conflict on a harvest:
 - `useful-stuff/themes/*.json` (every font line) and the font note in
   `useful-stuff/themes/README.md`. After taking upstream changes to a theme, replace the
   `'JetBrainsMono Nerd Font', 'JetBrains Mono', Consolas, monospace` stack with `Consolas` again.
+- Hardened hooks against a hostile project. `pbip/hooks/validate-tmdl.sh` runs a validator from
+  the project's `tools/` folder only with `TMDL_VALIDATE_DEV_BUILD=1`, and it and
+  `validate-pbir.sh` write their error files with `mktemp`. `pbi-desktop/hooks/pbi-hooks.sh`
+  accepts only integers from `tmp/model-metadata.json` before using them in tests or PowerShell.
+  The Deneb renderer (`custom-visuals/skills/deneb-pbir/renderer/render.mjs`) refuses every file
+  and URL load. These touch upstream-authored files; offer them upstream too.
 
 The defect fixes in the `fix: correct skill content that currently makes agents fail` commit touch
 upstream-authored content and should be offered upstream, which turns a future harvest of those
