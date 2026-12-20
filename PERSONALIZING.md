@@ -4,7 +4,7 @@ This is **Tim's personal fork** of Kurt Buhler's [`power-bi-agentic-development`
 
 On the maintainer's machine, Claude Code loads the Power BI skills from a local clone of **this repo** (via a `directory`-source marketplace), with all 10 plugins enabled. The upstream `data-goblin/power-bi-agentic-development` marketplace stays *registered* (so upstream updates can be harvested — see [Tracking upstream](#tracking-upstream-kurts-updates)), but its plugins are not enabled; the previously-disabled upstream toggles and the on-disk cache were removed on 2026-07-12.
 
-This fork also **owns Tim's personal Power BI add-in skills**, migrated in from `~/.claude/skills` so they're version-controlled here: `pbi-verify-loop` / `power-bi-theme` / `workout-wednesday` (reports — `workout-wednesday` migrated 2026-07-29, de-personalized and with the LinkedIn-draft step dropped), `deneb-pbir` (custom-visuals), and `date-table` (semantic-models — the standard DimDate template, migrated from `PBI Projects\Date Table Template` on 2026-07-21; it bundles third-party community code, credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md)), and `dax-standard` (semantic-models — the house DAX authoring style, migrated 2026-08-24), and `performant-matrix` (custom-visuals, authored in the fork 2026-08-29).
+This fork also **owns Tim's personal Power BI add-in skills**, migrated in from `~/.claude/skills` so they're version-controlled here: `pbi-verify-loop` / `power-bi-theme` (reports), `deneb-pbir` (custom-visuals), and `date-table` (semantic-models — the standard DimDate template, migrated from `PBI Projects\Date Table Template` on 2026-07-21; it bundles third-party community code, credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md)), and `dax-standard` (semantic-models — the house DAX authoring style, migrated 2026-08-24), and `performant-matrix` (custom-visuals, authored in the fork 2026-08-29).
 
 - 2026-09-08: the fork updated the Deneb skills and tooling for Deneb 2.0 while keeping 1.9
   compatibility: `custom-visuals/deneb-visuals` (new `references/deneb-2-migration.md`, the 2.0
@@ -234,7 +234,8 @@ reduce to exactly the re-apply files below and the files in [FORK-CHANGES.md](FO
 - Version bumps, README changes and marketplace-rename commits. The fork keeps its own scheme.
 - `fabric-cli/.../export_semantic_model_as_pbip.py` stays fork-local.
 - Skills removed from the fork on purpose stay removed: `pbi-lifecycle`, `pbi-project-hub`,
-  `fabric-app-bootstrap`, `fabric-app-lakehouse-live`, `fabric-app-sqldb-writeback`, `pbi-theme`.
+  `fabric-app-bootstrap`, `fabric-app-lakehouse-live`, `fabric-app-sqldb-writeback`, `pbi-theme`,
+  `workout-wednesday` (fork-owned; retired 2026-12-20).
 - Upstream's rule that every table name is quoted, `'Table'[Column]` (26.40.6, `144c6d5` and
   `717534b`), and its sweeps that add the quotes. The house style in `dax-standard` quotes a table
   name only where DAX requires it. Drop those hunks; take the rest of each file.
