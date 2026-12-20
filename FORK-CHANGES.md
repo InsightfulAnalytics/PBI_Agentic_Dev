@@ -144,7 +144,7 @@ This repository is a fork of [`data-goblin/power-bi-agentic-development`](https:
     `performant-matrix`, `model-change`, `date-table`, `power-bi-theme`, `pbi-verify-loop`,
     `desktop-screen-capture`; `modifying-theme-json` too. `fabric-cli` is back on the fork's
     240-char description after the 26.40.5 harvest brought upstream's 607 back.
-  - `disable-model-invocation: true` on `python-visuals`, `r-visuals` and the `audit-context`,
+  - `disable-model-invocation: true` on the `audit-context`,
     `migrating-fabric-trial-capacities` and `pbi-plan` commands: nothing the maintainer runs
     routes to them by model invocation, and each still runs as a slash command.
   - `plugins/pbip/hooks/session-context.md` 3,540 to 2,991 chars: the header paragraph, the
@@ -270,8 +270,8 @@ Modified upstream-authored files, which **will** conflict on a harvest:
   carries the `<!-- boundary-rule:begin -->` block. Keep the pointer in place of any learnings
   block upstream adds, and re-run `python scripts/sync-boundary-rule.py`.
 - `fabric-cli/SKILL.md`'s 240-char `description`. Upstream's runs to 607; keep the fork's.
-- The `disable-model-invocation: true` lines in `python-visuals/SKILL.md`, `r-visuals/SKILL.md`
-  and `fabric-cli/commands/migrating-fabric-trial-capacities.md`. Keep them when taking upstream
+- The `disable-model-invocation: true` line in
+  `fabric-cli/commands/migrating-fabric-trial-capacities.md`. Keep them when taking upstream
   frontmatter changes.
 - Bodies that diverge far beyond link edits (`git diff -w --ignore-cr-at-eol --numstat 97410b1 --
   "plugins/*/skills/*/SKILL.md"`, 2026-10-24): `modifying-theme-json` (+271/-84; upstream has since
@@ -328,8 +328,8 @@ Modified upstream-authored files, which **will** conflict on a harvest:
 - `organize-semantic-model/SKILL.md`: the `version:` line, `dax-optimisation` in the
   description, and passes 12 and 13, rewritten to defer to `dax-standard`; plus the body-comment
   line in its `references/udfs.md`. Keep the fork's versions.
-- The docs-lookup line in the skills that fetch Microsoft Learn (`deneb-visuals`, `python-visuals`,
-  `r-visuals`, `connect-pbid`, `pbip`, `pbir-format`, `tmdl`, `bpa-rules`, `c-sharp-scripting`,
+- The docs-lookup line in the skills that fetch Microsoft Learn (`deneb-visuals`,
+  `connect-pbid`, `pbip`, `pbir-format`, `tmdl`, `bpa-rules`, `c-sharp-scripting`,
   `te2-cli`, `te-docs`, `audit-tenant-settings`, `fabric-cli` and its `references/{admin,reference}.md`),
   plus `fabric-cli/.mcp.json`: the fork names the Microsoft Learn MCP first. Keep the fork's lines.
 - `useful-stuff/themes/*.json` (every font line) and the font note in

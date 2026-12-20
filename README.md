@@ -262,21 +262,17 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 | Skill | [`review-report`](plugins/reports/skills/review-report/) *(WIP)* | Review Power BI reports for usage metrics and best practices |
 | Agent | [`deneb-reviewer`](plugins/reports/agents/deneb-reviewer.agent.md) | Review Deneb specs for Vega/Vega-Lite syntax and conventions |
 | Agent | [`svg-reviewer`](plugins/reports/agents/svg-reviewer.agent.md) | Review SVG DAX measures for syntax and design quality |
-| Agent | [`r-reviewer`](plugins/reports/agents/r-reviewer.agent.md) | Review R visual scripts (ggplot2) for Power BI conventions |
-| Agent | [`python-reviewer`](plugins/reports/agents/python-reviewer.agent.md) | Review Python visual scripts (matplotlib/seaborn) for Power BI conventions |
 
 </details>
 
 <details>
-<summary>🎨 <strong>custom-visuals</strong> &ensp; Deneb, Python, R, SVG, and pbiviz custom visuals</summary>
+<summary>🎨 <strong>custom-visuals</strong> &ensp; Deneb, SVG and pbiviz custom visuals</summary>
 
 | Type | Name | Description |
 |------|------|-------------|
 | Skill | [`deneb-visuals`](plugins/custom-visuals/skills/deneb-visuals/) | Author Deneb visuals with Vega and Vega-Lite specs |
 | Skill | [`deneb-pbir`](plugins/custom-visuals/skills/deneb-pbir/) | Round-trip tooling: extract/embed a Deneb spec in visual.json and offline-render it |
 | Skill | [`performant-matrix`](plugins/custom-visuals/skills/performant-matrix/) | Diagnose a slow financial matrix, then choose between a bridge model fix, a native restructure, or a Deneb grid |
-| Skill | [`python-visuals`](plugins/custom-visuals/skills/python-visuals/) | Custom Python visuals (matplotlib/seaborn) in Power BI reports |
-| Skill | [`r-visuals`](plugins/custom-visuals/skills/r-visuals/) | Custom R visuals (ggplot2) in Power BI reports |
 | Skill | [`svg-visuals`](plugins/custom-visuals/skills/svg-visuals/) | SVG visuals via DAX measures in Power BI reports |
 | Skill | [`powerbi-custom-visuals`](plugins/custom-visuals/skills/powerbi-custom-visuals/) | Develop, build, and package `.pbiviz` custom visuals with the pbiviz toolchain |
 

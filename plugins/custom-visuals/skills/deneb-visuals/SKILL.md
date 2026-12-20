@@ -284,6 +284,4 @@ To retrieve current Power BI custom visual docs, use `microsoft_docs_search` + `
 - **`deneb-pbir`** -- round-trip tooling for an existing spec: `deneb_spec.py extract` / `embed` / `audit` / `migrate`, and the offline renderer `render.mjs` to verify without Power BI
 - **`pbir-format`** (pbip plugin) -- PBIR JSON format reference
 - **`pbi-report-design`** -- Layout and design best practices
-- **`r-visuals`** -- R Script visuals (ggplot2)
-- **`python-visuals`** -- Python Script visuals (matplotlib)
 - **`svg-visuals`** -- SVG via DAX measures (lightweight inline graphics)

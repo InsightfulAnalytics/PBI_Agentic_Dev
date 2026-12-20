@@ -30,8 +30,6 @@ Some scenarios need custom visuals. Route to the appropriate skill:
 |---|---|---|
 | Advanced interactive charts (lollipop, dumbell, custom axes) | `deneb-visuals` | Deneb (Vega/Vega-Lite) |
 | Inline table/card graphics (sparklines, progress bars, icons) | `svg-visuals` | SVG extension measures |
-| Statistical charts (distributions, regressions, correlation) | `python-visuals` | matplotlib/seaborn |
-| Statistical charts (forecast, heatmap, corrplot) | `r-visuals` | ggplot2 |
 
 These skills live in the **custom-visuals** plugin (add with `claude plugin install custom-visuals@power-bi-agentic-dev`).
 

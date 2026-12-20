@@ -347,6 +347,4 @@ Ready-to-use DAX measure expressions in `examples/`:
 
 - **`pbi-report-design`** -- Layout and design best practices
 - **`deneb-visuals`** -- Vega/Vega-Lite for complex interactive visualizations
-- **`python-visuals`** -- matplotlib/seaborn for statistical charts
-- **`r-visuals`** -- ggplot2 for statistical charts
 - **`pbir-format`** (pbip plugin) -- PBIR JSON format reference (extension measures, ImageUrl binding)
