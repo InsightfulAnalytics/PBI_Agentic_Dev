@@ -60,7 +60,7 @@
     },
     {
       "name": "custom-visuals",
-      "description": "Deneb, Python, R, SVG, and pbiviz custom visuals.",
+      "description": "Deneb, SVG and pbiviz custom visuals.",
       "source": "./plugins/custom-visuals"
     },
     {

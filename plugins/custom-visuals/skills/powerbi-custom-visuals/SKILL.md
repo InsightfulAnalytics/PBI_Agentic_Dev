@@ -14,12 +14,10 @@ develop, live-preview, package, certify, and publish.
 
 ## Pick the right tool first
 
-This plugin holds five visual approaches. Choose before building:
+This plugin holds three visual approaches. Choose before building:
 
 ```yaml
 deneb-visuals:    no-code Vega / Vega-Lite specs inside a report; no packaging, no TypeScript
-python-visuals:   matplotlib / seaborn script visuals (static image, computes at render)
-r-visuals:        ggplot2 script visuals (static image); R's stats ecosystem
 svg-visuals:      SVG drawn by a DAX measure (ImageUrl); inline in tables/cards, no visual sandbox
 powerbi-custom-visuals (this skill): a real .pbiviz developer visual, reusable across
                   reports and shareable on AppSource; full interactivity, formatting pane, certification

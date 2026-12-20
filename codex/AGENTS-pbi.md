@@ -38,7 +38,7 @@ SessionStart hook; Codex has no hooks, so read it yourself.
 | Report | `pbi-plan` | Plan a multi-session report or model build as a ticketed map with a live HTML plan board. Only when the user asks for a plan, never on your own initiative |
 | Visuals | `deneb-visuals` | Author Deneb Vega/Vega-Lite specs, interactivity, theme integration |
 | Visuals | `deneb-pbir` | Extract/embed/offline-render a Deneb spec in visual.json |
-| Visuals | `python-visuals` / `r-visuals` / `svg-visuals` | Python (matplotlib), R (ggplot2), or SVG-measure visuals in reports |
+| Visuals | `svg-visuals` | SVG-measure visuals in reports |
 | Visuals | `powerbi-custom-visuals` | Develop/build/package .pbiviz custom visuals |
 | Desktop | `connect-pbid` | TOM/ADOMD against a running Power BI Desktop: DAX queries, model metadata edits, Desktop Bridge reload/screenshot |
 | TE | `te-cli` | Cross-platform Tabular Editor CLI (`te`, preview) |
@@ -68,8 +68,6 @@ These skills were written for Claude Code. Translate as follows:
   | Agent | Checklist file |
   |---|---|
   | deneb-reviewer | `{{REPO}}/plugins/reports/agents/deneb-reviewer.agent.md` |
-  | python-reviewer | `{{REPO}}/plugins/reports/agents/python-reviewer.agent.md` |
-  | r-reviewer | `{{REPO}}/plugins/reports/agents/r-reviewer.agent.md` |
   | svg-reviewer | `{{REPO}}/plugins/reports/agents/svg-reviewer.agent.md` |
   | pbip-validator | `{{REPO}}/plugins/pbip/agents/pbip-validator.agent.md` |
   | semantic-model-auditor | `{{REPO}}/plugins/semantic-models/agents/semantic-model-auditor.agent.md` |

@@ -43,7 +43,7 @@ Reflect on whether the visual can be made with core Power BI visuals. For instan
 - A "Bullet Chart" can technically be a Bar chart with Error bars as targets, but this is not ideal
 - A line chart with the latest data point labelled requires an extension measure that conditionally returns a value only on the latest point and BLANK() otherwise
 
-In these cases, **use `AskUserQuestion`** to discuss the trade-offs: Deneb/R/Python visuals offer more flexibility and customization but may take multiple iterations and are harder to maintain. Walk through the options with the user before committing to an approach.
+In these cases, **use `AskUserQuestion`** to discuss the trade-offs: Deneb or SVG visuals offer more flexibility and customization but may take multiple iterations and are harder to maintain. Walk through the options with the user before committing to an approach.
 
 ### 5. Gather Requirements
 
