@@ -341,7 +341,11 @@ Modified upstream-authored files, which **will** conflict on a harvest:
   `validate-pbir.sh` write their error files with `mktemp`. `pbi-desktop/hooks/pbi-hooks.sh`
   accepts only integers from `tmp/model-metadata.json` before using them in tests or PowerShell.
   The Deneb renderer (`custom-visuals/skills/deneb-pbir/renderer/render.mjs`) refuses every file
-  and URL load. These touch upstream-authored files; offer them upstream too.
+  and URL load. These touch upstream-authored files; offer them upstream too. The three hook
+  fixes were reported to upstream through GitHub private vulnerability reporting on 20 Dec 2026.
+- `custom-visuals/.mcp.json` pins `powerbi-visuals-tools@7.2.2` so the MCP server does not pull
+  each new release on the day it ships. Keep the pin when taking upstream changes; bump it to a
+  release at least 7 days old.
 
 The defect fixes in the `fix: correct skill content that currently makes agents fail` commit touch
 upstream-authored content and should be offered upstream, which turns a future harvest of those
